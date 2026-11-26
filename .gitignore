@@ -1,0 +1,31 @@
+# Runtime state / locks / flags
+.dock_stop
+.display_id
+.user_id
+.clock_mode
+.clock_lang
+.settings_cmd
+.settings_lock
+.apps.version
+.apps.html
+.apps.html.*
+
+# Logs generated while the dock runs
+*.log
+*.out
+phone/requests.log
+phone/request.raw
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+phoneapp/build/
+*.idsig
+*.keystore
+
+# Local screenshots and probes
+*.png
+*.jpg
+*.webp
+*.swp
+*~

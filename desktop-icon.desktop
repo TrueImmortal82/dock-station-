@@ -1,0 +1,11 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=Док-станция
+Name[ru]=Док-станция
+Comment=Подключить POCO как рабочий стол нетбука
+Exec=/home/user/dock-station/launch-dock.sh
+Icon=/usr/share/icons/Qogir/scalable/apps/plasma-mobile-phone.png
+Terminal=false
+NoDisplay=false
+Categories=X-antiX;

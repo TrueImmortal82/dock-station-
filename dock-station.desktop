@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dock Station
+Comment=Auto-start Android desktop when the phone is plugged in
+Exec=/home/user/dock-station/dock-loop.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

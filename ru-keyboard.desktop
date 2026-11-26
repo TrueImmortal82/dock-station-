@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Russian keyboard layout
+Comment=US/RU keyboard with Alt+Shift toggle
+Exec=/home/user/dock-station/set-ru-keyboard.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

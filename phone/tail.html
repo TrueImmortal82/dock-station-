@@ -1,0 +1,11 @@
+</div>
+<script>
+// Оболочка сама перезагружает страницу по широковещательному сообщению
+// из сайдбара — без опроса раз в секунду и без двойной перезагрузки.
+document.querySelectorAll('.app').forEach(function (el) {
+  el.addEventListener('click', function () {
+    fetch('/launch/' + el.dataset.pkg);
+  });
+});
+</script>
+</body></html>

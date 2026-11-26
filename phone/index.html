@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; background:#10131a; color:#e8edf5; font:16px system-ui,sans-serif; }
+header { padding:16px 24px; font-size:22px; font-weight:600; border-bottom:1px solid #232a38; }
+.hint { padding:8px 24px 0; color:#8b97ab; font-size:13px; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:24px; }
+.app { background:#1a202c; border:1px solid #2b3446; border-radius:14px;
+       padding:22px 12px; text-align:center; cursor:pointer; }
+.app:hover { background:#253049; }
+.ico { font-size:38px; }
+.name { margin-top:10px; font-size:14px; }
+</style></head><body>
+<header>Dock Station · Второе пространство</header>
+<div class="hint">Меню работает внутри телефона; панель кнопок — на нетбуке</div>
+<div class="grid">
+<div class="app" data-pkg="com.android.chrome"><div class="ico">🌐</div><div class="name">Chrome</div></div>
+<div class="app" data-pkg="com.mobisystems.office"><div class="ico">📄</div><div class="name">Office</div></div>
+<div class="app" data-pkg="com.android.settings"><div class="ico">⚙</div><div class="name">Settings</div></div>
+<div class="app" data-pkg="org.fossify.home"><div class="ico">⌂</div><div class="name">Desktop</div></div>
+<div class="app" data-pkg="org.telegram.messenger"><div class="ico">✈</div><div class="name">Telegram</div></div>
+<div class="app" data-pkg="org.videolan.vlc"><div class="ico">▶</div><div class="name">VLC</div></div>
+<div class="app" data-pkg="com.miui.calculator"><div class="ico">∑</div><div class="name">Calculator</div></div>
+<div class="app" data-pkg="com.android.deskclock"><div class="ico">◷</div><div class="name">Clock</div></div>
+</div>
+<script>
+document.querySelectorAll('.app').forEach(function (el) {
+  el.addEventListener('click', function () {
+    fetch('/launch/' + el.dataset.pkg);
+  });
+});
+</script>
+</body></html>
