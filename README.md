@@ -1,11 +1,16 @@
 # Док-станция: Asus Eee PC (antiX) + POCO M8 Pro
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Языки:** [Русский](README.md) · [English](README.en.md)
+
 Репозиторий: https://github.com/TrueImmortal82/dock-station-.git
 
 antiX **остаётся полноценной ОС**. Док-режим — это полноэкранное окно `scrcpy`
 поверх обычного рабочего стола antiX, а не замена системы.
 
-Пошаговая установка для других пользователей — в [`INSTALL.md`](INSTALL.md).
+Пошаговая установка для других пользователей — в [`INSTALL.md`](INSTALL.md)
+([English](INSTALL.en.md)).
 
 Полная история разработки — от исходной идеи и черновика Gemini Neon до
 финальной реализации, с разделением «идеи Влада / реализация» — в
@@ -199,3 +204,7 @@ Open-Meteo с `timezone=auto`. Часы и дата на странице иду
 Шаблон `pkill -f 'scrcpy --new-display'` совпадает с командной строкой самого
 SSH-вызова и убивает собственный shell. Используйте `pkill -x scrcpy` или
 трюк со скобкой: `pkill -f 'start-[d]ock.sh'`.
+
+## Лицензия
+
+MIT, см. [`LICENSE`](LICENSE). Автор — TrueImmortal82.
