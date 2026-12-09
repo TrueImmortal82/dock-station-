@@ -17,6 +17,7 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
     private static final String URL = "http://127.0.0.1:8765/";
     private static final String URL_HOME = "http://127.0.0.1:8765/home.html";
+    private static final String URL_DESKTOP = "http://127.0.0.1:8765/desktop";
     private static final String RELOAD = "com.dockstation.menu.RELOAD";
 
     private WebView web;
@@ -65,20 +66,25 @@ public class MainActivity extends Activity {
         handleIntent(intent);
     }
 
-    /** Кнопки «Домой» и «Приложения» меняют страницу внутри одного WebView. */
+    /** Кнопки «Домой», «Приложения» и «Рабочий стол» меняют страницу внутри одного WebView. */
     private void handleIntent(Intent intent) {
         String requested = intent.getStringExtra("page");
         if ("home".equals(requested)) {
             page = "home";
         } else if ("apps".equals(requested)) {
             page = "apps";
+        } else if ("desktop".equals(requested)) {
+            page = "desktop";
         }
         // Повторное нажатие той же кнопки не должно дёргать сеть и мигать страницей.
         if (page.equals(shown)) {
             return;
         }
         shown = page;
-        String base = "home".equals(page) ? URL_HOME : URL;
+        String base;
+        if ("home".equals(page)) base = URL_HOME;
+        else if ("desktop".equals(page)) base = URL_DESKTOP;
+        else base = URL;
         web.loadUrl(base + "?v=" + System.currentTimeMillis());
     }
 

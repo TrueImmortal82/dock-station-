@@ -64,6 +64,7 @@ BUTTONS = [
     ("back", "key/4"),
     ("home", "home"),
     ("apps", "apps"),
+    ("desktop", "desktop"),
     ("exit", "exit"),
 ]
 ACTION = dict(BUTTONS)
@@ -173,6 +174,16 @@ def press(action):
         adb("shell", "am", "start", "-n", APP_COMPONENT,
             "--es", "page", action,
             "--user", user, "--display", display)
+    elif action == "desktop":
+        # Полноэкранный Android-каталог (PC-режим) внутри dock-оболочки.
+        # Нативный MIUI SECONDARY_HOME на этом устройстве даёт чёрный экран на scrcpy VD.
+        adb("shell", "am", "start", "-n", APP_COMPONENT,
+            "--user", user, "--display", display)
+        # /desktop рендерится handler.sh из apps.tsv (все приложения).
+        # Открываем через оболочку: WebView уже на 127.0.0.1:8765, навигация по URL.
+        adb("shell", "am", "start", "-n", APP_COMPONENT,
+            "--es", "page", "desktop",
+            "--user", user, "--display", display)
     elif action.startswith("key/"):
         # Без -d событие уходит на физический экран 0, а не на док-дисплей.
         adb("shell", "input", "-d", display, "keyevent", action[4:])
@@ -234,10 +245,21 @@ def icon_gear(canvas, cx, cy, color):
                            fill=color, width=2, capstyle="round")
 
 
+def icon_desktop(canvas, cx, cy, color):
+    # Монитор/рабочий стол: полноценный Android-лаунчер в PC-режиме.
+    canvas.create_rectangle(cx - 10, cy - 7, cx + 10, cy + 4,
+                            outline=color, width=2)
+    canvas.create_line(cx - 4, cy + 8, cx + 4, cy + 8,
+                       fill=color, width=2, capstyle="round")
+    canvas.create_line(cx, cy + 4, cx, cy + 8,
+                       fill=color, width=2, capstyle="round")
+
+
 ICONS = {
     "back": icon_back,
     "home": icon_home,
     "apps": icon_apps,
+    "desktop": icon_desktop,
     "exit": icon_exit,
 }
 

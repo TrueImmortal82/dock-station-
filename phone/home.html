@@ -22,7 +22,17 @@ body { margin:0; height:100vh; background:#10131a; color:#e8edf5;
 .wtemp .deg { font-family:Ubuntu,sans-serif; font-size:24px; }
 .wtext { font-size:15px; color:#c7d4e6; margin-top:7px; }
 .wcity { font-size:12px; color:#7f8fa6; margin-top:3px; }
-.hint { position:absolute; bottom:72px; font-size:14px; color:#8b97ab; }
+.hint { position:absolute; bottom:18px; font-size:13px; color:#8b97ab; text-align:center; width:100%; pointer-events:none; }
+
+.recents{margin-top:18px;width:min(760px,84vw);text-align:center}
+.recents-title{font-size:14px;color:#9fb0ca;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.recents-grid{display:flex;gap:10px;flex-wrap:wrap;min-height:56px;justify-content:center}
+.rapp{width:96px;padding:10px 8px;border-radius:14px;background:#151c28;border:1px solid #263248;cursor:pointer;text-align:center;transition:transform .08s ease,background .08s ease;-webkit-tap-highlight-color:transparent}
+.rapp:hover{background:#1d2839;transform:translateY(-2px)}
+.rapp:active{transform:translateY(0)}
+.rico{font-size:22px;line-height:34px;width:34px;height:34px;margin:0 auto 6px;border-radius:10px;background:#0f141d;border:1px solid #2a3548}
+.rname{font-size:12px;color:#dbe6f7;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rempty{font-size:13px;color:#70829d;padding:8px 0;width:100%;text-align:center}
 </style></head><body>
 <div class="brand">Dock Station</div>
 <div class="clock"><span id="clock">--:--</span><span class="sec" id="sec">:--</span></div>
@@ -34,6 +44,11 @@ body { margin:0; height:100vh; background:#10131a; color:#e8edf5;
     <div class="wtext" id="wtext">Погода загружается…</div>
     <div class="wcity" id="wcity"></div>
   </div>
+</div>
+
+<div class="recents">
+  <div class="recents-title">Недавние приложения</div>
+  <div class="recents-grid" id="recents"><div class="rempty">Запустите приложение — оно появится здесь.</div></div>
 </div>
 <div class="hint">Нижняя панель: «Приложения» — меню, «Домой» — эта страница</div>
 <script>
@@ -184,7 +199,34 @@ body { margin:0; height:100vh; background:#10131a; color:#e8edf5;
     }).catch(function () { /* сеть недоступна — остаётся последнее значение */ });
   }
   loadWeather();
-  setInterval(loadWeather, 600000);
+  setInterval(loadWeather, 10 * 60 * 1000);
+
+  async function loadRecents(){
+    try {
+      var res = await fetch('/recent.json', {cache:'no-store'});
+      var items = await res.json();
+      var box = document.getElementById('recents');
+      if (!box) return;
+      if (!items || !items.length) {
+        box.innerHTML = '<div class="rempty">Запустите приложение — оно появится здесь.</div>';
+        return;
+      }
+      box.innerHTML = items.map(function(it){
+        var name = String(it.name||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+        var icon = String(it.icon||'•').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        var pkg = encodeURIComponent(it.pkg||'');
+        return '<div class="rapp" data-pkg="'+pkg+'"><div class="rico">'+icon+'</div><div class="rname">'+name+'</div></div>';
+      }).join('');
+      box.querySelectorAll('.rapp').forEach(function(el){
+        el.addEventListener('click', function(){
+          var pkg = el.getAttribute('data-pkg');
+          if (pkg) fetch('/launch/' + pkg, {cache:'no-store'}).catch(function(){});
+        });
+      });
+    } catch(e) {}
+  }
+  loadRecents();
+  setInterval(loadRecents, 3000);
 })();
 </script>
 </body></html>

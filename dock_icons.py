@@ -112,6 +112,12 @@ def _minus(draw, k, color):
     _line(draw, k, [(5, 12), (19, 12)], color, 2.4)
 
 
+def _desktop(draw, k, color):
+    _line(draw, k, [(2, 4), (22, 4), (22, 16), (2, 16), (2, 4)], color, 2.2)
+    _line(draw, k, [(9, 20), (15, 20)], color, 2.4)
+    _line(draw, k, [(12, 16), (12, 20)], color, 2.4)
+
+
 DRAW = {
     "back": _back,
     "home": _home,
@@ -127,6 +133,7 @@ DRAW = {
     "power": _power,
     "plus": _plus,
     "minus": _minus,
+    "desktop": _desktop,
 }
 
 

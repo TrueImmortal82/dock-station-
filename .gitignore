@@ -24,8 +24,10 @@ phoneapp/build/
 *.keystore
 
 # Local screenshots and probes
-*.png
-*.jpg
-*.webp
+/*.png
+/*.jpg
+/*.webp
 *.swp
 *~
+!.gitattributes
+!docs/screenshots/*.png
