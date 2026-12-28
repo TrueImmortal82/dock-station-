@@ -31,3 +31,6 @@ phoneapp/build/
 *~
 !.gitattributes
 !docs/screenshots/*.png
+
+/build/
+/dist/

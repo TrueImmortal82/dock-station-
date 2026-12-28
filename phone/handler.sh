@@ -9,7 +9,7 @@ done
 path=${request#* }
 path=${path%% *}
 path=${path%%\?*}
-root=/sdcard/dock
+root=${DOCK_ROOT:-/sdcard/dock}
 # Частые опросы не пишем в лог, иначе файл разрастётся.
 case "$path" in
   /version|/recent.json) ;;
@@ -42,8 +42,12 @@ case "$path" in
     ;;
   /launch/*)
     pkg=${path#/launch/}
-    comp=$(cmd package resolve-activity --brief --user "$user_id" "$pkg" 2>/dev/null | tail -n 1)
-    [ -n "$comp" ] && am start -n "$comp" --user "$user_id" --display "$display_id" >/dev/null 2>&1
+    case "$pkg" in ''|*[!a-zA-Z0-9_.]*) exit 1 ;; esac
+    case "$display_id" in ''|0|*[!0-9]*) exit 1 ;; esac
+    awk -F'|' -v p="$pkg" '$2==p{found=1} END{exit !found}' "$root/apps.tsv" || exit 1
+    comp=$(cmd package resolve-activity --brief --user "$user_id" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$pkg" 2>/dev/null | tail -n 1)
+    case "$comp" in "$pkg"/*) ;; *) exit 1 ;; esac
+    am start --user "$user_id" --display "$display_id" --windowingMode 1 -n "$comp" >/dev/null 2>&1 || exit 1
     # Запоминаем последние запуски для домашней страницы (без дублей, максимум 6).
     line=$(awk -F'|' -v p="$pkg" '$2==p{print $1 "|" $2 "|" $3 "|" $4; exit}' "$root/apps.tsv" 2>/dev/null)
     if [ -n "$line" ]; then
@@ -55,15 +59,17 @@ case "$path" in
     fi
     body_file="$root/empty.html"
     ;;
-  /home)
-    am start -n com.dockstation.menu/.MainActivity --es page home \
+  /home|/catalog)
+    page=home
+    [ "$path" = /catalog ] && page=desktop
+    am start -n com.dockstation.menu/.MainActivity --es page "$page" \
       --user "$user_id" --display "$display_id" >/dev/null 2>&1
     body_file="$root/empty.html"
     ;;
   /desktop)
     # Полноэкранный PC-режим: каталог всех Android-приложений (горизонтальная сетка).
     # Нативный MIUI SECONDARY_HOME на этом устройстве даёт чёрный экран на scrcpy VD.
-    gen="$root/.desktop.html.$"
+    gen="$root/.desktop.html.$$"
     cat "$root/head.html" > "$gen"
     while IFS='|' read -r app_id pkg icon name; do
       [ -z "$app_id" ] && continue
@@ -78,12 +84,13 @@ case "$path" in
     body_file="$root/home.html"
     ;;
   /key/*)
+    [ -z "$DOCK_ROOT" ] || exit 1
     input -d "$display_id" keyevent "${path#/key/}" >/dev/null 2>&1
     body_file="$root/empty.html"
     ;;
   /recent.json)
     # Недавние запуски для домашней страницы.
-    tmp="$root/.recent.json.$"
+    tmp="$root/.recent.json.$$"
     printf '[' > "$tmp"
     sep=""
     if [ -f "$root/recent.tsv" ]; then

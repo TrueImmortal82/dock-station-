@@ -7,5 +7,15 @@ document.querySelectorAll('.app').forEach(function (el) {
     fetch('/launch/' + el.dataset.pkg);
   });
 });
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLowerCase();
+  document.querySelectorAll('.app').forEach(el => {
+    el.hidden = !(el.textContent + ' ' + el.dataset.pkg).toLowerCase().includes(query);
+  });
+});
+search.addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.querySelector('.app:not([hidden])')?.click();
+});
 </script>
 </body></html>
